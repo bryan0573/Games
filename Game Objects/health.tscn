@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://4wbl40b7d7kl"]
+
+[ext_resource type="Texture2D" uid="uid://cx1ec6c5t5vs3" path="res://Sprites/Player/Health/0.png" id="1_6m3xw"]
+[ext_resource type="Texture2D" uid="uid://dwojuasurxfwx" path="res://Sprites/Player/Health/2.png" id="2_0ci8g"]
+[ext_resource type="Texture2D" uid="uid://ietggk74x3j4" path="res://Sprites/Player/Health/4.png" id="3_ro5at"]
+[ext_resource type="Texture2D" uid="uid://bbg10njh5na7d" path="res://Sprites/Player/Health/6.png" id="4_dsq2v"]
+
+[node name="Health" type="Node2D" unique_id=808557917]
+
+[node name="0" type="Sprite2D" parent="." unique_id=1209232495]
+position = Vector2(268.5, 537.735)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_6m3xw")
+
+[node name="1" type="Sprite2D" parent="." unique_id=1765991444]
+position = Vector2(268.5, 537.735)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_0ci8g")
+
+[node name="2" type="Sprite2D" parent="." unique_id=212087300]
+position = Vector2(268.5, 537.75)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_ro5at")
+
+[node name="3" type="Sprite2D" parent="." unique_id=1159751705]
+position = Vector2(268.5, 537.375)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_dsq2v")

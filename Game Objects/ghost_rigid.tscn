@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://behxfxgu0v4x6"]
+
+[ext_resource type="Script" uid="uid://dmt52fv1pdjky" path="res://Scripts/Ghost.cs" id="1_44dvo"]
+[ext_resource type="Texture2D" uid="uid://csfy1pjflyq44" path="res://Sprites/Ghost/Skeleton.png" id="2_jwmv4"]
+[ext_resource type="AudioStream" uid="uid://c3y8d5qg5768n" path="res://Sounds/ghost.wav" id="3_r6kc8"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_p20hg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrobo"]
+size = Vector2(27.000004, 42.000004)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvaui"]
+atlas = ExtResource("2_jwmv4")
+region = Rect2(0, 204, 65, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ooml"]
+atlas = ExtResource("2_jwmv4")
+region = Rect2(65, 204, 65, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fg7i4"]
+atlas = ExtResource("2_jwmv4")
+region = Rect2(130, 204, 65, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gwne5"]
+atlas = ExtResource("2_jwmv4")
+region = Rect2(195, 204, 65, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpu6p"]
+atlas = ExtResource("2_jwmv4")
+region = Rect2(260, 204, 65, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_op2xg"]
+atlas = ExtResource("2_jwmv4")
+region = Rect2(325, 204, 65, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nvmp"]
+atlas = ExtResource("2_jwmv4")
+region = Rect2(390, 204, 65, 51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p20hg"]
+atlas = ExtResource("2_jwmv4")
+region = Rect2(0, 0, 65, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_he4j0"]
+atlas = ExtResource("2_jwmv4")
+region = Rect2(65, 0, 65, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85gyg"]
+atlas = ExtResource("2_jwmv4")
+region = Rect2(130, 0, 65, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c32x4"]
+atlas = ExtResource("2_jwmv4")
+region = Rect2(195, 0, 65, 70)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cwp6b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hvaui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ooml")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fg7i4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gwne5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpu6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_op2xg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nvmp")
+}],
+"loop": 1,
+"name": &"die",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nvmp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_op2xg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpu6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gwne5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fg7i4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ooml")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hvaui")
+}],
+"loop": 0,
+"name": &"spawn",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p20hg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_he4j0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85gyg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c32x4")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
+
+[node name="GhostRigid" type="RigidBody2D" unique_id=826690324 groups=["Enemy"]]
+collision_layer = 2
+collision_mask = 5
+gravity_scale = 0.0
+can_sleep = false
+lock_rotation = true
+
+[node name="Ghost" type="Sprite2D" parent="." unique_id=1151557942]
+scale = Vector2(0.2, 0.2)
+texture = SubResource("CanvasTexture_p20hg")
+script = ExtResource("1_44dvo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=197866137]
+position = Vector2(2.5, 3)
+scale = Vector2(0.9999995, 0.9999995)
+shape = SubResource("RectangleShape2D_xrobo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=843369134]
+sprite_frames = SubResource("SpriteFrames_cwp6b")
+animation = &"spawn"
+frame = 6
+frame_progress = 1.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=308751882]
+stream = ExtResource("3_r6kc8")

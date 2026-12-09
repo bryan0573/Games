@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b43fxxyj7cnol"
+path="res://.godot/imported/warp3 (online-audio-converter.com).wav-7c083d225f3be9a92fc5ce3c0e5b0fbf.sample"
+
+[deps]
+
+source_file="res://Sounds/Roll/warp3 (online-audio-converter.com).wav"
+dest_files=["res://.godot/imported/warp3 (online-audio-converter.com).wav-7c083d225f3be9a92fc5ce3c0e5b0fbf.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
