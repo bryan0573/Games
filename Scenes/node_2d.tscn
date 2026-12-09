@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dsxaks6tgannf" path="res://Sprites/Player/mage_idle.png" id="2_wjtap"]
 [ext_resource type="Texture2D" uid="uid://dtnbwj74dnlq6" path="res://Sprites/Player/walk down.png" id="3_v7gqg"]
 [ext_resource type="Texture2D" uid="uid://d0r0d7cfdrp3" path="res://Sprites/Player/walk left.png" id="4_chwn1"]
+[ext_resource type="Texture2D" uid="uid://b4qgce7538j7f" path="res://Sprites/Player/Spells/spr_spell_tornado_strip4.png" id="5_03fgm"]
 [ext_resource type="Texture2D" uid="uid://d2rp073ucc8t3" path="res://Sprites/Player/walk right.png" id="5_hvaui"]
 [ext_resource type="Texture2D" uid="uid://dx4bxki85o7xh" path="res://Sprites/Player/walk up.png" id="6_2ooml"]
 [ext_resource type="Script" uid="uid://dmt52fv1pdjky" path="res://Scripts/Ghost.cs" id="8_chwn1"]
@@ -51,6 +52,22 @@ region = Rect2(320, 0, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ir8iy"]
 atlas = ExtResource("2_wjtap")
 region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uu23e"]
+atlas = ExtResource("5_03fgm")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ny2ev"]
+atlas = ExtResource("5_03fgm")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jiy1d"]
+atlas = ExtResource("5_03fgm")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ud1os"]
+atlas = ExtResource("5_03fgm")
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7vxoj"]
 atlas = ExtResource("3_v7gqg")
@@ -154,6 +171,23 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_uu23e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ny2ev")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jiy1d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ud1os")
+}],
+"loop": 1,
+"name": &"tornado",
+"speed": 50.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_7vxoj")
 }, {
 "duration": 1.0,
@@ -228,7 +262,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dsfsv"]
-size = Vector2(47, 58)
+size = Vector2(38, 46)
 
 [sub_resource type="Curve" id="Curve_p20hg"]
 _data = [Vector2(0.15277778, 0.10769236), 0.0, 0.0, 0, 0, Vector2(0.25619835, 0.5538462), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -401,13 +435,14 @@ continuous_cd = 2
 contact_monitor = true
 max_contacts_reported = 1
 
-[node name="Player" type="Sprite2D" parent="World/PlayerRigid" unique_id=1782613623 node_paths=PackedStringArray("rigid", "animatedSprite", "trail", "shootSound", "hurtSound", "rollSound", "scoreText", "highScoreText", "healthDisplay", "world", "wallpaper") groups=["Player"]]
+[node name="Player" type="Sprite2D" parent="World/PlayerRigid" unique_id=1782613623 node_paths=PackedStringArray("rigid", "animatedSprite", "colShape", "trail", "shootSound", "hurtSound", "rollSound", "scoreText", "highScoreText", "healthDisplay", "world", "wallpaper") groups=["Player"]]
 position = Vector2(-1, -1)
 script = ExtResource("1_tx0tn")
 rigid = NodePath("..")
 ScenePath = "uid://4pqund3nukl7"
 fireball1 = ExtResource("2_hvaui")
 animatedSprite = NodePath("AnimatedSprite2D")
+colShape = NodePath("../CollisionShape2D")
 trail = NodePath("../Line2D")
 shootSound = NodePath("../AudioStreamPlayer")
 hurtSound = NodePath("../HurtSound")
@@ -421,12 +456,11 @@ wallpaper = NodePath("../../Wallpaper/TextureRect")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="World/PlayerRigid/Player" unique_id=956531001]
 scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_xrobo")
-animation = &"walkUp"
 autoplay = "default"
-frame_progress = 0.2195365
+frame_progress = 0.071233675
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/PlayerRigid" unique_id=1852657067]
-position = Vector2(0.5, 0)
+position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_dsfsv")
 
 [node name="Line2D" type="Line2D" parent="World/PlayerRigid" unique_id=1080575000]

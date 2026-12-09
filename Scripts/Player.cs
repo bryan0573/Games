@@ -12,6 +12,8 @@ public partial class Player : Sprite2D
 	[Export]
 	public AnimatedSprite2D animatedSprite;
 	[Export]
+	public CollisionShape2D colShape { get; set; }
+	[Export]
 	public Line2D trail { get; set; }
 	[Export]
 	public AudioStreamPlayer shootSound { get; set; }
@@ -19,8 +21,6 @@ public partial class Player : Sprite2D
 	public AudioStreamPlayer hurtSound { get; set; }
 	[Export]
 	public AudioStreamPlayer rollSound { get; set; }
-	[Export]
-	public TouchControls joystick;
 	[Export]
 	public Label scoreText;
 	[Export]
@@ -44,6 +44,7 @@ public partial class Player : Sprite2D
 	private int health = 3;
 	private int speed = 25000;
 	private bool rollTrail = false;
+	private bool isTornado = false;
 	private RandomNumberGenerator rng = new RandomNumberGenerator();
 
 	public override async void _Ready() {
@@ -64,7 +65,7 @@ public partial class Player : Sprite2D
 	
 	private void OnBodyEntered(Node body) {
 		Node2D enemy = (Node2D) body;
-		if(body.IsInGroup("Enemy") && !isHit) {
+		if(body.IsInGroup("Enemy") && !isHit && !isTornado) {
 			CameraShake();
 			HurtSound();
 			Vector2 direction = GlobalPosition.DirectionTo(enemy.GlobalPosition);
@@ -80,10 +81,23 @@ public partial class Player : Sprite2D
 			} 
 			IsHitFalse(0.1f);
 		}
+		else if(body.IsInGroup("Enemy") && isTornado) {
+			Vector2 direction = GlobalPosition.DirectionTo(enemy.GlobalPosition);
+			Sprite2D sprite;
+			if(body.IsInGroup("Plant")) {
+				sprite = body.GetNode<Sprite2D>("Plant");
+			}
+			else {
+				sprite = body.GetNode<Sprite2D>("Ghost");				
+			}
+			if(sprite is Ghost ghost) {
+				ghost.Hit(-1000);
+			}
+		}
 	}
 	
 	public override void _PhysicsProcess(double delta) {
-		if(!isHit) {
+		if(!isHit || isTornado) {
 			movement();
 		}
 		if(rollTrail) {
@@ -161,10 +175,12 @@ public partial class Player : Sprite2D
 		bool a = Input.IsKeyPressed((Key.A));
 		bool s = Input.IsKeyPressed((Key.S));
 		bool d = Input.IsKeyPressed((Key.D));
-		if(!isHit) {
+		if(!isHit || (isTornado)) {
 			if(w && !s) {
 				if(!a && !d) {
-					animatedSprite.Play("walkUp");
+					if(!isTornado) {
+						animatedSprite.Play("walkUp");					
+					}
 					direction = "w";
 					speed = 100000;
 				}
@@ -179,7 +195,9 @@ public partial class Player : Sprite2D
 			rigid.ApplyCentralForce(new Vector2(0, -speed));
 			}
 			if(s && !w) {
-				animatedSprite.Play("walkDown");
+				if(!isTornado) {
+					animatedSprite.Play("walkDown");				
+				}
 				if(!a && !d) {
 					direction = "s";
 					speed = 100000;
@@ -201,7 +219,9 @@ public partial class Player : Sprite2D
 				}
 				rigid.ApplyCentralForce(new Vector2(-speed, 0));
 				animatedSprite.FlipH = false;
-				animatedSprite.Play("walkLeft");
+				if(!isTornado) {
+					animatedSprite.Play("walkLeft");
+				}
 			}
 			if(d && !a) {
 				if(!w && !s) {
@@ -210,10 +230,12 @@ public partial class Player : Sprite2D
 				}
 				rigid.ApplyCentralForce(new Vector2(speed, 0));
 				animatedSprite.FlipH = false;
-				animatedSprite.Play("walkRight");
+				if(!isTornado) {
+					animatedSprite.Play("walkRight");
+				}
 			}
 		}
-		if((!w && !s && !a && !d) || (a && d) || (w && s)) {
+		if(!isTornado && (!w && !s && !a && !d) || (a && d) || (w && s)) {
 			if(direction == "a" || direction == "wa" || direction == "sa") {
 				animatedSprite.FlipH = true;
 				animatedSprite.Play("default");
@@ -288,6 +310,9 @@ public partial class Player : Sprite2D
 			if(keyEvent.Keycode == Key.M && !isHit) {
 				Roll();
 			}
+			if(keyEvent.Keycode == Key.N && !isHit) {
+				Tornado();
+			}
 			if(health <= 0 && keyEvent.Keycode == Key.Enter) {
 				GetTree().ReloadCurrentScene();
 				PhysicsServer2D.SetActive(true);
@@ -299,6 +324,24 @@ public partial class Player : Sprite2D
 		shootSound.Play();
 		Node2D fireball = fireball1.Instantiate<Node2D>();
 		AddChild(fireball);
+	}
+
+	private async void Tornado() {
+		isHit = true;
+		isTornado = true;
+		animatedSprite.Play("tornado");
+		Tween tornadoSize = CreateTween();
+		Tween colSize = CreateTween();
+		tornadoSize.TweenProperty(animatedSprite, "scale", new Vector2(1.2f, 1.2f), 0.2f);
+		colSize.TweenProperty(colShape, "scale", new Vector2(1.5f, 1.5f), 0.2f);
+		tornadoSize.TweenProperty(animatedSprite, "scale", new Vector2(0.8f, 0.8f), 0.2f);
+		colSize.TweenProperty(colShape, "scale", new Vector2(1, 1), 0.2f);
+		await ToSignal(GetTree().CreateTimer(0.4f), SceneTreeTimer.SignalName.Timeout);
+		animatedSprite.Play("default");
+		rigid.SetCollisionLayerValue(1, true);
+		rigid.SetCollisionMaskValue(2, true);
+		isHit = false;
+		isTornado = false;
 	}
 
 	public void Roll() {

@@ -65,7 +65,7 @@ public partial class Ghost : Sprite2D
 		animation.Play("walk");
 	}
 	
-	public void Hit() {
+	public void Hit(int knock) {
 		health--;
 		animation.Modulate = Colors.Red;
 		isHit = true;
@@ -76,7 +76,7 @@ public partial class Ghost : Sprite2D
 		}
 		else {
 			if(!rigid.IsInGroup("Plant")) {
-				rigid.LinearVelocity = direction * -500f;				
+				rigid.LinearVelocity = direction * knock;				
 			}
 			IsHitFalse();
 		}
