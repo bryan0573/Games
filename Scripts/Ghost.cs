@@ -11,6 +11,8 @@ public partial class Ghost : Sprite2D
 	public Player playerScript { get; set; }
 	public AnimatedSprite2D animation { get; set; }
 	public AudioStreamPlayer deathSound { get; set; }
+	[Export]
+	public AudioStreamPlayer hitSound { get; set; }
 	public Label scoreText { get; set; }
 	public Label highScoreText { get; set; }
 	public PackedScene enemyGhost;
@@ -84,6 +86,9 @@ public partial class Ghost : Sprite2D
 				rigid.ApplyCentralImpulse(direction * knock);
 			}
 			if(stun) {
+				int randomSound = GD.RandRange(1, 37);
+				hitSound.Stream = GD.Load<AudioStream>("res://Sounds/Hit/hit" + randomSound + ".wav");
+				hitSound.Play();
 				Tween colorTween = CreateTween();
 				colorTween.SetLoops(10);
 				colorTween.TweenProperty(animation, "modulate", Colors.Red, 0.05f);

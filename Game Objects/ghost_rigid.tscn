@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dmt52fv1pdjky" path="res://Scripts/Ghost.cs" id="1_44dvo"]
 [ext_resource type="Texture2D" uid="uid://csfy1pjflyq44" path="res://Sprites/Ghost/Skeleton.png" id="2_jwmv4"]
 [ext_resource type="AudioStream" uid="uid://c3y8d5qg5768n" path="res://Sounds/ghost.wav" id="3_r6kc8"]
+[ext_resource type="AudioStream" uid="uid://227gf1fcqdfi" path="res://Sounds/Hit/hit1.wav" id="4_jwmv4"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_p20hg"]
 
@@ -132,10 +133,11 @@ gravity_scale = 0.0
 can_sleep = false
 lock_rotation = true
 
-[node name="Ghost" type="Sprite2D" parent="." unique_id=1151557942]
+[node name="Ghost" type="Sprite2D" parent="." unique_id=1151557942 node_paths=PackedStringArray("hitSound")]
 scale = Vector2(0.2, 0.2)
 texture = SubResource("CanvasTexture_p20hg")
 script = ExtResource("1_44dvo")
+hitSound = NodePath("../HitSound")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=197866137]
 position = Vector2(2.5, 3)
@@ -150,3 +152,7 @@ frame_progress = 1.0
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=308751882]
 stream = ExtResource("3_r6kc8")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=1802724387]
+stream = ExtResource("4_jwmv4")
+max_polyphony = 5

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://4pqund3nukl7"]
 
+[ext_resource type="PackedScene" uid="uid://behxfxgu0v4x6" path="res://Game Objects/ghost_rigid.tscn" id="1_op2xg"]
 [ext_resource type="Script" uid="uid://cmkl4t6i0aoh6" path="res://Scripts/Player.cs" id="1_tx0tn"]
 [ext_resource type="PackedScene" uid="uid://wsum04okoeth" path="res://Game Objects/fireball_rigid.tscn" id="2_hvaui"]
 [ext_resource type="Texture2D" uid="uid://dsxaks6tgannf" path="res://Sprites/Player/mage_idle.png" id="2_wjtap"]
@@ -8,12 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://b4qgce7538j7f" path="res://Sprites/Player/Spells/spr_spell_tornado_strip4.png" id="5_03fgm"]
 [ext_resource type="Texture2D" uid="uid://d2rp073ucc8t3" path="res://Sprites/Player/walk right.png" id="5_hvaui"]
 [ext_resource type="Texture2D" uid="uid://dx4bxki85o7xh" path="res://Sprites/Player/walk up.png" id="6_2ooml"]
-[ext_resource type="Script" uid="uid://dmt52fv1pdjky" path="res://Scripts/Ghost.cs" id="8_chwn1"]
 [ext_resource type="AudioStream" uid="uid://kqwey34anr4x" path="res://Sounds/ignition.wav" id="8_he4j0"]
 [ext_resource type="AudioStream" uid="uid://vi0nusrcvrgl" path="res://Sounds/Hurt/hurt2.wav" id="10_1nvmp"]
-[ext_resource type="AudioStream" uid="uid://c3y8d5qg5768n" path="res://Sounds/ghost.wav" id="10_2ooml"]
-[ext_resource type="PackedScene" uid="uid://di6aabyyp8cvd" path="res://Game Objects/collision_shape_2d.tscn" id="10_ny2ev"]
-[ext_resource type="Texture2D" uid="uid://csfy1pjflyq44" path="res://Sprites/Ghost/Skeleton.png" id="11_2ooml"]
 [ext_resource type="AudioStream" uid="uid://b43fxxyj7cnol" path="res://Sounds/Roll/warp3 (online-audio-converter.com).wav" id="11_el1jj"]
 [ext_resource type="Texture2D" uid="uid://dabh3fu8ptpji" path="res://Sprites/wallpaper.jpeg" id="11_p20hg"]
 [ext_resource type="Texture2D" uid="uid://72bk46ojvnu1" path="res://Sprites/Walls/WallBottom.png" id="14_85gyg"]
@@ -272,124 +269,6 @@ point_count = 3
 offsets = PackedFloat32Array(0.69067794, 0.85169494, 0.9957627, 1)
 colors = PackedColorArray(0.41716632, 0.2569003, 0.5099596, 1, 0.2283757, 0.60196185, 0.8744716, 1, 0.4265194, 0.24335822, 0.5325688, 1, 0.038547147, 0.43961856, 0.78542036, 1)
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_p20hg"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hvaui"]
-atlas = ExtResource("11_2ooml")
-region = Rect2(0, 204, 65, 51)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2ooml"]
-atlas = ExtResource("11_2ooml")
-region = Rect2(65, 204, 65, 51)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fg7i4"]
-atlas = ExtResource("11_2ooml")
-region = Rect2(130, 204, 65, 51)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gwne5"]
-atlas = ExtResource("11_2ooml")
-region = Rect2(195, 204, 65, 51)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hpu6p"]
-atlas = ExtResource("11_2ooml")
-region = Rect2(260, 204, 65, 51)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_op2xg"]
-atlas = ExtResource("11_2ooml")
-region = Rect2(325, 204, 65, 51)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1nvmp"]
-atlas = ExtResource("11_2ooml")
-region = Rect2(390, 204, 65, 51)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p20hg"]
-atlas = ExtResource("11_2ooml")
-region = Rect2(0, 0, 65, 70)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_he4j0"]
-atlas = ExtResource("11_2ooml")
-region = Rect2(65, 0, 65, 70)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_85gyg"]
-atlas = ExtResource("11_2ooml")
-region = Rect2(130, 0, 65, 70)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_c32x4"]
-atlas = ExtResource("11_2ooml")
-region = Rect2(195, 0, 65, 70)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_cwp6b"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hvaui")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2ooml")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fg7i4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gwne5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hpu6p")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_op2xg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1nvmp")
-}],
-"loop": 1,
-"name": &"die",
-"speed": 15.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1nvmp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_op2xg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hpu6p")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gwne5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fg7i4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2ooml")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hvaui")
-}],
-"loop": 0,
-"name": &"spawn",
-"speed": 15.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p20hg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_he4j0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_85gyg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c32x4")
-}],
-"loop": 1,
-"name": &"walk",
-"speed": 10.0
-}]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yuqev"]
 size = Vector2(1140, 140)
 
@@ -405,6 +284,9 @@ size = Vector2(232, 584.75)
 [node name="Node2D" type="Node2D" unique_id=1696916573]
 
 [node name="World" type="Node2D" parent="." unique_id=1370458445]
+
+[node name="GhostRigid" parent="World" unique_id=826690324 instance=ExtResource("1_op2xg")]
+position = Vector2(700, 150)
 
 [node name="Wallpaper" type="CanvasLayer" parent="World" unique_id=1126605167]
 layer = -1
@@ -457,7 +339,7 @@ wallpaper = NodePath("../../Wallpaper/TextureRect")
 scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_xrobo")
 autoplay = "default"
-frame_progress = 0.29158866
+frame_progress = 0.40180692
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/PlayerRigid" unique_id=1852657067]
 position = Vector2(0, -2)
@@ -484,32 +366,6 @@ stream = ExtResource("10_1nvmp")
 [node name="RollSound" type="AudioStreamPlayer" parent="World/PlayerRigid" unique_id=270531913]
 stream = ExtResource("11_el1jj")
 max_polyphony = 3
-
-[node name="GhostRigid" type="RigidBody2D" parent="World" unique_id=2000270713 groups=["Enemy"]]
-position = Vector2(1000, 300)
-collision_layer = 2
-collision_mask = 5
-gravity_scale = 0.0
-can_sleep = false
-lock_rotation = true
-
-[node name="Ghost" type="Sprite2D" parent="World/GhostRigid" unique_id=813222723]
-scale = Vector2(0.2, 0.2)
-texture = SubResource("CanvasTexture_p20hg")
-script = ExtResource("8_chwn1")
-
-[node name="CollisionShape2D" parent="World/GhostRigid" unique_id=2007396975 instance=ExtResource("10_ny2ev")]
-position = Vector2(2.5, 3)
-scale = Vector2(1, 1)
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="World/GhostRigid" unique_id=1557993083]
-sprite_frames = SubResource("SpriteFrames_cwp6b")
-animation = &"spawn"
-frame = 6
-frame_progress = 1.0
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="World/GhostRigid" unique_id=730307210]
-stream = ExtResource("10_2ooml")
 
 [node name="WallRigid" type="StaticBody2D" parent="World" unique_id=358375940 groups=["Walls"]]
 collision_layer = 4

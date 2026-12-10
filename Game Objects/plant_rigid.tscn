@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://drfeeg1t73f7s" path="res://Sprites/Plant/plant_idle.png" id="4_aqn1p"]
 [ext_resource type="Texture2D" uid="uid://ddtf6w0mp3fyi" path="res://Sprites/Plant/plant_shoot.png" id="4_g52xg"]
 [ext_resource type="AudioStream" uid="uid://c3y8d5qg5768n" path="res://Sounds/ghost.wav" id="5_isxis"]
+[ext_resource type="AudioStream" uid="uid://227gf1fcqdfi" path="res://Sounds/Hit/hit1.wav" id="8_aqn1p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lam8s"]
 size = Vector2(30, 35.5)
@@ -239,12 +240,13 @@ can_sleep = false
 lock_rotation = true
 freeze = true
 
-[node name="Plant" type="Sprite2D" parent="." unique_id=1659725584]
+[node name="Plant" type="Sprite2D" parent="." unique_id=1659725584 node_paths=PackedStringArray("hitSound")]
 visible = false
 position = Vector2(617, 189)
 texture = ExtResource("1_3f7ba")
 script = ExtResource("2_5jxqf")
 plantFire = ExtResource("3_5jxqf")
+hitSound = NodePath("../HitSound")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=153477704]
 position = Vector2(7, 2.75)
@@ -257,3 +259,7 @@ animation = &"attack"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=947138727]
 stream = ExtResource("5_isxis")
+
+[node name="HitSound" type="AudioStreamPlayer" parent="." unique_id=868783578]
+stream = ExtResource("8_aqn1p")
+max_polyphony = 5
