@@ -100,7 +100,7 @@ public partial class Fireball : RigidBody2D
 				sprite = node.GetNode<Sprite2D>("Ghost");				
 			}
 			if(sprite is Ghost ghost) {
-				ghost.Hit(-500);
+				ghost.Hit(-500, false);
 				Explode();
 			}			
 		}

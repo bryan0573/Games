@@ -65,7 +65,7 @@ public partial class Ghost : Sprite2D
 		animation.Play("walk");
 	}
 	
-	public void Hit(int knock) {
+	public async void Hit(int knock, bool stun) {
 		health--;
 		animation.Modulate = Colors.Red;
 		isHit = true;
@@ -76,7 +76,17 @@ public partial class Ghost : Sprite2D
 		}
 		else {
 			if(!rigid.IsInGroup("Plant")) {
-				rigid.LinearVelocity = direction * knock;				
+				//rigid.LinearVelocity = direction * knock;	
+				rigid.ApplyCentralImpulse(direction * knock);
+			}
+			if(stun) {
+				Tween colorTween = CreateTween();
+				colorTween.SetLoops(10);
+				colorTween.TweenProperty(animation, "modulate", Colors.Red, 0.05f);
+				colorTween.TweenProperty(animation, "modulate", Colors.White, 0.05f);
+				await ToSignal(GetTree().CreateTimer(0.2f), SceneTreeTimer.SignalName.Timeout);	
+				rigid.LinearVelocity = Vector2.Zero;		
+				await ToSignal(GetTree().CreateTimer(1), SceneTreeTimer.SignalName.Timeout);
 			}
 			IsHitFalse();
 		}

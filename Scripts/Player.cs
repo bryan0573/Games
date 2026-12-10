@@ -91,7 +91,7 @@ public partial class Player : Sprite2D
 				sprite = body.GetNode<Sprite2D>("Ghost");				
 			}
 			if(sprite is Ghost ghost) {
-				ghost.Hit(-1000);
+				ghost.Hit(-100, true);
 			}
 		}
 	}
