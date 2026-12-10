@@ -335,7 +335,6 @@ public partial class Player : Sprite2D
 		isHit = true;
 		isTornado = true;
 		animatedSprite.Play("tornado");
-		animatedSprite.Modulate = Colors.Cyan;
 		Tween tornadoSize = CreateTween();
 		Tween colSize = CreateTween();
 		tornadoSize.TweenProperty(animatedSprite, "scale", new Vector2(1.2f, 1.2f), 0.2f);
@@ -347,7 +346,6 @@ public partial class Player : Sprite2D
 		rigid.SetCollisionLayerValue(1, true);
 		rigid.SetCollisionMaskValue(2, true);
 		isHit = false;
-		animatedSprite.Modulate = Colors.White;
 	}
 
 	public void Roll() {
