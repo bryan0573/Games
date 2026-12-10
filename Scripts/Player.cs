@@ -22,6 +22,8 @@ public partial class Player : Sprite2D
 	[Export]
 	public AudioStreamPlayer rollSound { get; set; }
 	[Export]
+	public AudioStreamPlayer tornadoSound { get; set; }
+	[Export]
 	public Label scoreText;
 	[Export]
 	public Label highScoreText { get; set; }
@@ -335,6 +337,7 @@ public partial class Player : Sprite2D
 		isHit = true;
 		isTornado = true;
 		animatedSprite.Play("tornado");
+		tornadoSound.Play();
 		Tween tornadoSize = CreateTween();
 		Tween colSize = CreateTween();
 		tornadoSize.TweenProperty(animatedSprite, "scale", new Vector2(1.2f, 1.2f), 0.2f);

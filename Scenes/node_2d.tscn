@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://dx4bxki85o7xh" path="res://Sprites/Player/walk up.png" id="6_2ooml"]
 [ext_resource type="AudioStream" uid="uid://kqwey34anr4x" path="res://Sounds/ignition.wav" id="8_he4j0"]
 [ext_resource type="AudioStream" uid="uid://vi0nusrcvrgl" path="res://Sounds/Hurt/hurt2.wav" id="10_1nvmp"]
+[ext_resource type="AudioStream" uid="uid://bd6dykogopnqs" path="res://Sounds/Hit/strong wind blowing.wav" id="11_1nvmp"]
 [ext_resource type="AudioStream" uid="uid://b43fxxyj7cnol" path="res://Sounds/Roll/warp3 (online-audio-converter.com).wav" id="11_el1jj"]
 [ext_resource type="Texture2D" uid="uid://dabh3fu8ptpji" path="res://Sprites/wallpaper.jpeg" id="11_p20hg"]
 [ext_resource type="Texture2D" uid="uid://72bk46ojvnu1" path="res://Sprites/Walls/WallBottom.png" id="14_85gyg"]
@@ -317,7 +318,7 @@ continuous_cd = 2
 contact_monitor = true
 max_contacts_reported = 1
 
-[node name="Player" type="Sprite2D" parent="World/PlayerRigid" unique_id=1782613623 node_paths=PackedStringArray("rigid", "animatedSprite", "colShape", "trail", "shootSound", "hurtSound", "rollSound", "scoreText", "highScoreText", "healthDisplay", "world", "wallpaper") groups=["Player"]]
+[node name="Player" type="Sprite2D" parent="World/PlayerRigid" unique_id=1782613623 node_paths=PackedStringArray("rigid", "animatedSprite", "colShape", "trail", "shootSound", "hurtSound", "rollSound", "tornadoSound", "scoreText", "highScoreText", "healthDisplay", "world", "wallpaper") groups=["Player"]]
 position = Vector2(-1, -1)
 script = ExtResource("1_tx0tn")
 rigid = NodePath("..")
@@ -329,6 +330,7 @@ trail = NodePath("../Line2D")
 shootSound = NodePath("../AudioStreamPlayer")
 hurtSound = NodePath("../HurtSound")
 rollSound = NodePath("../RollSound")
+tornadoSound = NodePath("../TornadoSound")
 scoreText = NodePath("../../../HUD/Current Score")
 highScoreText = NodePath("../../../HUD/High Score")
 healthDisplay = NodePath("../../../HUD/Health")
@@ -339,7 +341,7 @@ wallpaper = NodePath("../../Wallpaper/TextureRect")
 scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_xrobo")
 autoplay = "default"
-frame_progress = 0.40180692
+frame_progress = 0.8950982
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/PlayerRigid" unique_id=1852657067]
 position = Vector2(0, -2)
@@ -366,6 +368,11 @@ stream = ExtResource("10_1nvmp")
 [node name="RollSound" type="AudioStreamPlayer" parent="World/PlayerRigid" unique_id=270531913]
 stream = ExtResource("11_el1jj")
 max_polyphony = 3
+
+[node name="TornadoSound" type="AudioStreamPlayer" parent="World/PlayerRigid" unique_id=1993023965]
+stream = ExtResource("11_1nvmp")
+volume_db = -7.879
+max_polyphony = 4
 
 [node name="WallRigid" type="StaticBody2D" parent="World" unique_id=358375940 groups=["Walls"]]
 collision_layer = 4

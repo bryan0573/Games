@@ -74,6 +74,11 @@ public partial class Ghost : Sprite2D
 		if(!rigid.IsInGroup("Plant")) {
 			rigid.Mass = 1;			
 		}
+		if(stun) {
+			int randomSound = GD.RandRange(1, 37);
+			hitSound.Stream = GD.Load<AudioStream>("res://Sounds/Hit/hit" + randomSound + ".wav");
+			hitSound.Play();
+		}
 		animation.Modulate = Colors.Red;
 		isHit = true;
 		if(health <= 0) {
@@ -86,9 +91,6 @@ public partial class Ghost : Sprite2D
 				rigid.ApplyCentralImpulse(direction * knock);
 			}
 			if(stun) {
-				int randomSound = GD.RandRange(1, 37);
-				hitSound.Stream = GD.Load<AudioStream>("res://Sounds/Hit/hit" + randomSound + ".wav");
-				hitSound.Play();
 				Tween colorTween = CreateTween();
 				colorTween.SetLoops(10);
 				colorTween.TweenProperty(animation, "modulate", Colors.Red, 0.05f);
