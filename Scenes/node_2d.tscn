@@ -457,7 +457,7 @@ wallpaper = NodePath("../../Wallpaper/TextureRect")
 scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_xrobo")
 autoplay = "default"
-frame_progress = 0.071233675
+frame_progress = 0.08587553
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/PlayerRigid" unique_id=1852657067]
 position = Vector2(0, -2)

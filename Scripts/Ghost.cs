@@ -25,6 +25,8 @@ public partial class Ghost : Sprite2D
 	{
 		DeclareVariables();
 		Spawn();
+		GetParent().AddToGroup("Enemy");
+		GetParent().AddToGroup("Ghost");
 		rigid.Freeze = true;
 		animation.Modulate = Colors.White;
 		speed = GD.RandRange(100, 200);
@@ -76,7 +78,6 @@ public partial class Ghost : Sprite2D
 		}
 		else {
 			if(!rigid.IsInGroup("Plant")) {
-				//rigid.LinearVelocity = direction * knock;	
 				rigid.ApplyCentralImpulse(direction * knock);
 			}
 			if(stun) {
@@ -85,6 +86,7 @@ public partial class Ghost : Sprite2D
 				colorTween.TweenProperty(animation, "modulate", Colors.Red, 0.05f);
 				colorTween.TweenProperty(animation, "modulate", Colors.White, 0.05f);
 				await ToSignal(GetTree().CreateTimer(0.2f), SceneTreeTimer.SignalName.Timeout);	
+				rigid.Mass = 100000;
 				rigid.LinearVelocity = Vector2.Zero;		
 				await ToSignal(GetTree().CreateTimer(1), SceneTreeTimer.SignalName.Timeout);
 			}
@@ -94,6 +96,7 @@ public partial class Ghost : Sprite2D
 	
 	public async void IsHitFalse() {
 		await ToSignal(GetTree().CreateTimer(0.1f), SceneTreeTimer.SignalName.Timeout);
+		rigid.Mass = 1;
 		animation.Modulate = Colors.White;
 		isHit = false;
 	}

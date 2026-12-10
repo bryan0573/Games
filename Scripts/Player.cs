@@ -65,7 +65,14 @@ public partial class Player : Sprite2D
 	
 	private void OnBodyEntered(Node body) {
 		Node2D enemy = (Node2D) body;
-		if(body.IsInGroup("Enemy") && !isHit && !isTornado) {
+		Ghost ghost = null;
+		if(body.IsInGroup("Ghost")) {
+			ghost = body.GetNodeOrNull<Ghost>("Ghost");
+		}
+		else if(body.IsInGroup("Plant")) {
+			ghost = body.GetNodeOrNull<Ghost>("Plant");
+		}
+		if(body.IsInGroup("PlantFire") || (body.IsInGroup("Enemy") && !isHit && !isTornado && !ghost.isHit)) {
 			CameraShake();
 			HurtSound();
 			Vector2 direction = GlobalPosition.DirectionTo(enemy.GlobalPosition);
@@ -82,15 +89,13 @@ public partial class Player : Sprite2D
 			IsHitFalse(0.1f);
 		}
 		else if(body.IsInGroup("Enemy") && isTornado) {
-			Vector2 direction = GlobalPosition.DirectionTo(enemy.GlobalPosition);
-			Sprite2D sprite;
 			if(body.IsInGroup("Plant")) {
-				sprite = body.GetNode<Sprite2D>("Plant");
+				ghost = body.GetNodeOrNull<Ghost>("Plant");
 			}
-			else {
-				sprite = body.GetNode<Sprite2D>("Ghost");				
+			else if(body.IsInGroup("Ghost")){
+				ghost = body.GetNodeOrNull<Ghost>("Ghost");				
 			}
-			if(sprite is Ghost ghost) {
+			if(ghost != null) {
 				ghost.Hit(-100, true);
 			}
 		}

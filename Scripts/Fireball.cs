@@ -27,8 +27,10 @@ public partial class Fireball : RigidBody2D
 	public override async void _Ready()
 	{
 		player = GetTree().CurrentScene.FindChild("Player", recursive: true, owned: false) as Player;
+		GetParent().AddToGroup("Fireball");
 		AddToGroup("Fireball");
 		AddToGroup("Player");
+		GetParent().AddToGroup("Player");
 		trail.TopLevel = true;
 		trail.ClearPoints();
 		area.AreaEntered += OnHitboxAreaEntered;

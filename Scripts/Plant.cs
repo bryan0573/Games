@@ -13,6 +13,8 @@ public partial class Plant : Ghost
 		DeclareVariables();
 		health = 3;
 		Spawn();
+		GetParent().AddToGroup("Plant");
+		GetParent().AddToGroup("Enemy");
 		rigid.Freeze = true;
 		animation.Modulate = Colors.White;
 		await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
