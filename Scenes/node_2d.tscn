@@ -391,10 +391,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yuqev"]
-size = Vector2(1140, 133)
+size = Vector2(1140, 140)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wtb7f"]
-size = Vector2(256, 590.375)
+size = Vector2(266, 590.375)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cwp6b"]
 size = Vector2(1145, 124)
@@ -457,7 +457,7 @@ wallpaper = NodePath("../../Wallpaper/TextureRect")
 scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_xrobo")
 autoplay = "default"
-frame_progress = 0.08587553
+frame_progress = 0.29158866
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/PlayerRigid" unique_id=1852657067]
 position = Vector2(0, -2)
@@ -516,11 +516,11 @@ collision_layer = 4
 collision_mask = 3
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="World/WallRigid" unique_id=115237699]
-position = Vector2(572, 652.5)
+position = Vector2(572, 649)
 shape = SubResource("RectangleShape2D_yuqev")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="World/WallRigid" unique_id=150385271]
-position = Vector2(1178, 304.8125)
+position = Vector2(1173, 304.8125)
 shape = SubResource("RectangleShape2D_wtb7f")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/WallRigid" unique_id=259972990]

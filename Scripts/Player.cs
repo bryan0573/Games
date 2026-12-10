@@ -72,7 +72,7 @@ public partial class Player : Sprite2D
 		else if(body.IsInGroup("Plant")) {
 			ghost = body.GetNodeOrNull<Ghost>("Plant");
 		}
-		if(body.IsInGroup("PlantFire") || (body.IsInGroup("Enemy") && !isHit && !isTornado && !ghost.isHit)) {
+		if(!isTornado && (body.IsInGroup("PlantFire") || (body.IsInGroup("Enemy") && !isHit && !isTornado && !ghost.isHit))) {
 			CameraShake();
 			HurtSound();
 			Vector2 direction = GlobalPosition.DirectionTo(enemy.GlobalPosition);
@@ -240,7 +240,7 @@ public partial class Player : Sprite2D
 				}
 			}
 		}
-		if(!isTornado && (!w && !s && !a && !d) || (a && d) || (w && s)) {
+		if(!isTornado && ((!w && !s && !a && !d) || (a && d) || (w && s))) {
 			if(direction == "a" || direction == "wa" || direction == "sa") {
 				animatedSprite.FlipH = true;
 				animatedSprite.Play("default");
@@ -335,6 +335,7 @@ public partial class Player : Sprite2D
 		isHit = true;
 		isTornado = true;
 		animatedSprite.Play("tornado");
+		animatedSprite.Modulate = Colors.Cyan;
 		Tween tornadoSize = CreateTween();
 		Tween colSize = CreateTween();
 		tornadoSize.TweenProperty(animatedSprite, "scale", new Vector2(1.2f, 1.2f), 0.2f);
@@ -342,11 +343,11 @@ public partial class Player : Sprite2D
 		tornadoSize.TweenProperty(animatedSprite, "scale", new Vector2(0.8f, 0.8f), 0.2f);
 		colSize.TweenProperty(colShape, "scale", new Vector2(1, 1), 0.2f);
 		await ToSignal(GetTree().CreateTimer(0.4f), SceneTreeTimer.SignalName.Timeout);
-		animatedSprite.Play("default");
+		isTornado = false;
 		rigid.SetCollisionLayerValue(1, true);
 		rigid.SetCollisionMaskValue(2, true);
 		isHit = false;
-		isTornado = false;
+		animatedSprite.Modulate = Colors.White;
 	}
 
 	public void Roll() {

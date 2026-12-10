@@ -36,13 +36,13 @@ public partial class Ghost : Sprite2D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if(direction.X > 0) {
-			animation.FlipH = false;
-		}
-		else {
-			animation.FlipH = true;
-		}
 		if(!isHit) {
+			if(direction.X > 0) {
+				animation.FlipH = false;
+			}
+			else {
+				animation.FlipH = true;
+			}
 			direction = GlobalPosition.DirectionTo(player.GlobalPosition);
 			rigid.LinearVelocity = direction * speed;	
 		}
@@ -69,6 +69,9 @@ public partial class Ghost : Sprite2D
 	
 	public async void Hit(int knock, bool stun) {
 		health--;
+		if(!rigid.IsInGroup("Plant")) {
+			rigid.Mass = 1;			
+		}
 		animation.Modulate = Colors.Red;
 		isHit = true;
 		if(health <= 0) {
@@ -112,6 +115,8 @@ public partial class Ghost : Sprite2D
 	
 	public async void Die() {
 		deathSound.Play();
+		isHit = true;
+		rigid.LinearVelocity = Vector2.Zero;
 		playerScript.score++;
 		if(playerScript.score >= playerScript.highScore) {
 			playerScript.highScore = playerScript.score;
@@ -122,8 +127,6 @@ public partial class Ghost : Sprite2D
 		using var file = FileAccess.Open("user://highscore.txt", FileAccess.ModeFlags.Write);
 		file.StoreString(playerScript.highScore.ToString());
 		file.Close();
-		isHit = true;
-		rigid.LinearVelocity = Vector2.Zero;
 		Node2D newEnemy;
 		if(GD.RandRange(1, 5) == 2) {
 			newEnemy = enemyPlant.Instantiate<Node2D>();
