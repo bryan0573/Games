@@ -18,6 +18,7 @@ public partial class PlantFire : AnimatedSprite2D
 		rigid.BodyEntered += OnBodyEntered;
 		area.AreaEntered += OnAreaEntered;
 		GetParent().AddToGroup("PlantFire");
+		AddToGroup("PlantFire");
 	}
 
 	public override void _PhysicsProcess(double delta)

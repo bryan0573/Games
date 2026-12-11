@@ -387,7 +387,7 @@ public partial class Player : Sprite2D
 	}
 
 	public void Roll() {
-		if(!isHit) {
+		if(!isHit && !isTornado) {
 			rollSound.Play();
 			colorTween?.Kill();
 			isHit = true;
