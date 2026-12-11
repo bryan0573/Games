@@ -45,7 +45,7 @@ public partial class Player : Sprite2D
 	private Sprite2D fireball;
 	public string direction = "d";
 	private bool isHit = false;
-	private bool isTouching = false;
+	public bool isTouching = false;
 	private int health = 3;
 	private int speed = 25000;
 	private bool rollTrail = false;
@@ -70,7 +70,7 @@ public partial class Player : Sprite2D
 	}
 	
 	private void OnBodyEntered(Node body) {
-		Node2D enemyTouched = (Node2D) body;
+		enemyTouched = (Node2D) body;
 		Ghost ghost = null;
 		if(body.IsInGroup("Ghost")) {
 			ghost = body.GetNodeOrNull<Ghost>("Ghost");
@@ -80,7 +80,8 @@ public partial class Player : Sprite2D
 			ghost = body.GetNodeOrNull<Ghost>("Plant");
 			isTouching = true;
 		}
-		if(!isTornado && (body.IsInGroup("PlantFire") || (body.IsInGroup("Enemy") && !isHit && !isTornado && !ghost.isHit))) {
+		if(!isTornado && (body.IsInGroup("PlantFire") && !isHit && !isTornado)) {
+			enemyTouched = (Node2D) body;
 			Hurt(enemyTouched);
 		}
 		else if(body.IsInGroup("Enemy") && isTornado) {
@@ -110,13 +111,29 @@ public partial class Player : Sprite2D
 				trail.RemovePoint(0);
 			}
 		}
+		if(isTouching &&(enemyTouched.IsInGroup("Enemy") || enemyTouched.IsInGroup("Plant")) && !isTornado && !isHit) {
+			Ghost touchedEnemy = null;
+			if(enemyTouched.IsInGroup("Plant")) {
+				touchedEnemy = enemyTouched.GetNodeOrNull<Ghost>("Plant");			
+			}
+			else if(enemyTouched.IsInGroup("Enemy")) {
+				touchedEnemy = enemyTouched.GetNodeOrNull<Ghost>("Ghost");
+			}
+
+			if(rigid.GetCollidingBodies().Count > 0 && touchedEnemy != null && !touchedEnemy.isHit) {
+				Hurt(enemyTouched);
+			}
+		}
+		else if(isTouching && !isTornado && !isHit && enemyTouched.IsInGroup("PlantFire")) {
+			Hurt(enemyTouched);
+		}
 	}
 
-	private void Hurt(Node2D enemy) {
+	public void Hurt(Node2D enemy) {
 		isTouching = false;
 		CameraShake();
 		HurtSound();
-		Vector2 direction = GlobalPosition.DirectionTo(enemy.GlobalPosition);
+		Vector2 direction = GlobalPosition.DirectionTo(enemyTouched.GlobalPosition);
 		isHit = true;
 		rigid.SetCollisionLayerValue(1, false);
 		rigid.SetCollisionMaskValue(2, false);

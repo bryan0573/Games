@@ -316,7 +316,7 @@ lock_rotation = true
 freeze_mode = 1
 continuous_cd = 2
 contact_monitor = true
-max_contacts_reported = 1
+max_contacts_reported = 10
 
 [node name="Player" type="Sprite2D" parent="World/PlayerRigid" unique_id=1782613623 node_paths=PackedStringArray("rigid", "animatedSprite", "colShape", "trail", "shootSound", "hurtSound", "rollSound", "tornadoSound", "scoreText", "highScoreText", "healthDisplay", "world", "wallpaper") groups=["Player"]]
 position = Vector2(-1, -1)

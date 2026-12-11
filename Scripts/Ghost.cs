@@ -19,6 +19,7 @@ public partial class Ghost : Sprite2D
 	public PackedScene enemyPlant;
 	public int health = 3;
 	public bool isHit = false;
+	public bool isTouchingPlayer = false;
 	public Vector2 direction;
 	private int speed;
 	public bool isDying = false;
@@ -30,6 +31,8 @@ public partial class Ghost : Sprite2D
 		Spawn();
 		GetParent().AddToGroup("Enemy");
 		GetParent().AddToGroup("Ghost");
+		rigid.BodyEntered += OnBodyEntered;
+		rigid.BodyExited += OnBodyExited;
 		rigid.Freeze = true;
 		animation.Modulate = Colors.White;
 		speed = GD.RandRange(100, 200);
@@ -47,7 +50,23 @@ public partial class Ghost : Sprite2D
 				animation.FlipH = true;
 			}
 			direction = GlobalPosition.DirectionTo(player.GlobalPosition);
-			rigid.LinearVelocity = direction * speed;	
+			rigid.LinearVelocity = direction * speed;
+		}
+		if(isTouchingPlayer) {
+		}
+	}
+
+	public void OnBodyEntered(Node body) {
+		if(body == player) {
+			isTouchingPlayer = true;
+		}
+	}
+
+	public void OnBodyExited(Node body) {
+		GD.Print("wtf");
+		if(body == player) {
+
+			isTouchingPlayer = false;
 		}
 	}
 
