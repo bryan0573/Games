@@ -37,12 +37,15 @@ public partial class Player : Sprite2D
 	public Sprite2D health1;
 	public Sprite2D health2;
 	public Sprite2D health3;
+	private Tween colorTween;
+	private Node2D enemyTouched;
 	public int score = 0; 
 	public int highScore;
 	public String savedHighScore = "user://highscore.txt";
 	private Sprite2D fireball;
 	public string direction = "d";
 	private bool isHit = false;
+	private bool isTouching = false;
 	private int health = 3;
 	private int speed = 25000;
 	private bool rollTrail = false;
@@ -61,34 +64,24 @@ public partial class Player : Sprite2D
 		LoadHighScore(); 
 		//SaveHighScore(highScore);
 		rigid.BodyEntered += OnBodyEntered;
+		rigid.BodyExited += OnBodyExited;
 		trail.TopLevel = true;
 		trail.ClearPoints();
 	}
 	
 	private void OnBodyEntered(Node body) {
-		Node2D enemy = (Node2D) body;
+		Node2D enemyTouched = (Node2D) body;
 		Ghost ghost = null;
 		if(body.IsInGroup("Ghost")) {
 			ghost = body.GetNodeOrNull<Ghost>("Ghost");
+			isTouching = true;
 		}
 		else if(body.IsInGroup("Plant")) {
 			ghost = body.GetNodeOrNull<Ghost>("Plant");
+			isTouching = true;
 		}
 		if(!isTornado && (body.IsInGroup("PlantFire") || (body.IsInGroup("Enemy") && !isHit && !isTornado && !ghost.isHit))) {
-			CameraShake();
-			HurtSound();
-			Vector2 direction = GlobalPosition.DirectionTo(enemy.GlobalPosition);
-			isHit = true;
-			rigid.SetCollisionLayerValue(1, false);
-			rigid.SetCollisionMaskValue(2, false);
-			rigid.LinearVelocity = direction * -800f;
-			health--;
-			Health();
-			if(health <= 0) {
-				PhysicsServer2D.SetActive(false);
-				SaveHighScore(score);
-			} 
-			IsHitFalse(0.1f);
+			Hurt(enemyTouched);
 		}
 		else if(body.IsInGroup("Enemy") && isTornado) {
 			if(body.IsInGroup("Plant")) {
@@ -102,6 +95,10 @@ public partial class Player : Sprite2D
 			}
 		}
 	}
+
+	private void OnBodyExited(Node body) {
+		isTouching = false;
+	}
 	
 	public override void _PhysicsProcess(double delta) {
 		if(!isHit || isTornado) {
@@ -113,6 +110,24 @@ public partial class Player : Sprite2D
 				trail.RemovePoint(0);
 			}
 		}
+	}
+
+	private void Hurt(Node2D enemy) {
+		isTouching = false;
+		CameraShake();
+		HurtSound();
+		Vector2 direction = GlobalPosition.DirectionTo(enemy.GlobalPosition);
+		isHit = true;
+		rigid.SetCollisionLayerValue(1, false);
+		rigid.SetCollisionMaskValue(2, false);
+		rigid.LinearVelocity = direction * -800f;
+		health--;
+		Health();
+		if(health <= 0) {
+			PhysicsServer2D.SetActive(false);
+			SaveHighScore(score);
+		} 
+		IsHitFalse(0.1f);
 	}
 
 	private void Health() {
@@ -298,7 +313,7 @@ public partial class Player : Sprite2D
 		}
 		rigid.LinearVelocity = Vector2.Zero;
 		isHit = false;
-		Tween colorTween = CreateTween();
+		colorTween = CreateTween();
 		colorTween.SetLoops(8);
 		colorTween.TweenProperty(animatedSprite, "modulate", Colors.Red, 0.05f);
 		colorTween.TweenProperty(animatedSprite, "modulate", Colors.White, 0.05f);
@@ -336,6 +351,8 @@ public partial class Player : Sprite2D
 	private async void Tornado() {
 		isHit = true;
 		isTornado = true;
+		colorTween?.Kill();
+		animatedSprite.Modulate = Colors.Cyan;
 		animatedSprite.Play("tornado");
 		tornadoSound.Play();
 		Tween tornadoSize = CreateTween();
@@ -346,6 +363,7 @@ public partial class Player : Sprite2D
 		colSize.TweenProperty(colShape, "scale", new Vector2(1, 1), 0.2f);
 		await ToSignal(GetTree().CreateTimer(0.4f), SceneTreeTimer.SignalName.Timeout);
 		isTornado = false;
+		animatedSprite.Modulate = Colors.White;
 		rigid.SetCollisionLayerValue(1, true);
 		rigid.SetCollisionMaskValue(2, true);
 		isHit = false;
@@ -354,6 +372,7 @@ public partial class Player : Sprite2D
 	public void Roll() {
 		if(!isHit) {
 			rollSound.Play();
+			colorTween?.Kill();
 			isHit = true;
 			animatedSprite.Modulate = Colors.Cyan;
 			rollTrail = true;

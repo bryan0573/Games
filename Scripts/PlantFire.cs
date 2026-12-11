@@ -32,7 +32,9 @@ public partial class PlantFire : AnimatedSprite2D
 	}
 
 	private async void OnAreaEntered(Node2D node) {
-		Explode();
+		if(!node.IsInGroup("PlantFire")) {
+			Explode();
+		}
 	}
 
 	private async void Explode() {

@@ -22,6 +22,7 @@ public partial class Ghost : Sprite2D
 	public Vector2 direction;
 	private int speed;
 	public bool isDying = false;
+	public Tween colorTween;
 	
 	public override async void _Ready()
 	{
@@ -38,7 +39,7 @@ public partial class Ghost : Sprite2D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if(!isHit) {
+		if(!isHit && !isDying) {
 			if(direction.X > 0) {
 				animation.FlipH = false;
 			}
@@ -83,6 +84,8 @@ public partial class Ghost : Sprite2D
 		isHit = true;
 		if(health <= 0) {
 			isDying = true;
+			colorTween?.Kill();
+			animation.Modulate = Colors.White;
 			animation.Play("die");
 			Die();
 		}
@@ -91,7 +94,8 @@ public partial class Ghost : Sprite2D
 				rigid.ApplyCentralImpulse(direction * knock);
 			}
 			if(stun) {
-				Tween colorTween = CreateTween();
+				colorTween?.Kill();
+				colorTween = CreateTween();
 				colorTween.SetLoops(10);
 				colorTween.TweenProperty(animation, "modulate", Colors.Red, 0.05f);
 				colorTween.TweenProperty(animation, "modulate", Colors.White, 0.05f);

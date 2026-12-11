@@ -7,10 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://drfeeg1t73f7s" path="res://Sprites/Plant/plant_idle.png" id="4_aqn1p"]
 [ext_resource type="Texture2D" uid="uid://ddtf6w0mp3fyi" path="res://Sprites/Plant/plant_shoot.png" id="4_g52xg"]
 [ext_resource type="AudioStream" uid="uid://c3y8d5qg5768n" path="res://Sounds/ghost.wav" id="5_isxis"]
-[ext_resource type="AudioStream" uid="uid://227gf1fcqdfi" path="res://Sounds/Hit/hit1.wav" id="8_aqn1p"]
+[ext_resource type="AudioStream" uid="uid://bgcyih2sqlddg" path="res://Sounds/Hit/hit1.wav" id="8_aqn1p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lam8s"]
-size = Vector2(30, 35.5)
+size = Vector2(21, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aqn1p"]
 atlas = ExtResource("4_g52xg")
@@ -249,7 +249,7 @@ plantFire = ExtResource("3_5jxqf")
 hitSound = NodePath("../HitSound")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=153477704]
-position = Vector2(7, 2.75)
+position = Vector2(7.5, 1)
 shape = SubResource("RectangleShape2D_lam8s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1111798998]
