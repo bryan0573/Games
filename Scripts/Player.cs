@@ -50,6 +50,10 @@ public partial class Player : Sprite2D
 	private int speed = 25000;
 	private bool rollTrail = false;
 	private bool isTornado = false;
+	private bool w = Input.IsKeyPressed(Key.W);
+	private bool a = Input.IsKeyPressed(Key.A);
+	private bool s = Input.IsKeyPressed(Key.S);
+	private bool d = Input.IsKeyPressed(Key.D);
 	private RandomNumberGenerator rng = new RandomNumberGenerator();
 
 	public override async void _Ready() {
@@ -210,10 +214,10 @@ public partial class Player : Sprite2D
 	}
 
 	public void movement() {
-		bool w = Input.IsKeyPressed((Key.W));
-		bool a = Input.IsKeyPressed((Key.A));
-		bool s = Input.IsKeyPressed((Key.S));
-		bool d = Input.IsKeyPressed((Key.D));
+		w = Input.IsKeyPressed((Key.W));
+		a = Input.IsKeyPressed((Key.A));
+		s = Input.IsKeyPressed((Key.S));
+		d = Input.IsKeyPressed((Key.D));
 		if(!isHit || (isTornado)) {
 			if(w && !s) {
 				if(!a && !d) {
@@ -274,8 +278,11 @@ public partial class Player : Sprite2D
 				}
 			}
 		}
-		if(!isTornado && ((!w && !s && !a && !d) || (a && d) || (w && s))) {
-			if(direction == "a" || direction == "wa" || direction == "sa") {
+		if(((!w && !s && !a && !d) || (a && d) || (w && s))) {
+			if(isTornado) {
+				animatedSprite.Play("tornado");
+			}
+			else if(direction == "a" || direction == "wa" || direction == "sa") {
 				animatedSprite.FlipH = true;
 				animatedSprite.Play("default");
 			}
@@ -346,7 +353,7 @@ public partial class Player : Sprite2D
 			if (keyEvent.Keycode == Key.Space && !isHit) {
 				Shoot();
 			}
-			if(keyEvent.Keycode == Key.M && !isHit) {
+			if(keyEvent.Keycode == Key.M && !isHit && !isTornado) {
 				Roll();
 			}
 			if(keyEvent.Keycode == Key.N && !isHit) {
