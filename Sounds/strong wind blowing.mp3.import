@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dov8q67mcxwhg"
+path="res://.godot/imported/strong wind blowing.mp3-9a11e85a3007bf493f59876ebb4af80e.mp3str"
+
+[deps]
+
+source_file="res://Sounds/strong wind blowing.mp3"
+dest_files=["res://.godot/imported/strong wind blowing.mp3-9a11e85a3007bf493f59876ebb4af80e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
