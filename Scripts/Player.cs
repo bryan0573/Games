@@ -278,11 +278,8 @@ public partial class Player : Sprite2D
 				}
 			}
 		}
-		if(((!w && !s && !a && !d) || (a && d) || (w && s))) {
-			if(isTornado) {
-				animatedSprite.Play("tornado");
-			}
-			else if(direction == "a" || direction == "wa" || direction == "sa") {
+		if(!isTornado && ((!w && !s && !a && !d) || (a && d) || (w && s))) {
+			if(direction == "a" || direction == "wa" || direction == "sa") {
 				animatedSprite.FlipH = true;
 				animatedSprite.Play("default");
 			}
@@ -394,7 +391,7 @@ public partial class Player : Sprite2D
 	}
 
 	public void Roll() {
-		if(!isHit && !isTornado) {
+		if(!isHit && !isTornado && animatedSprite.Animation != "tornado") {
 			rollSound.Play();
 			colorTween?.Kill();
 			isHit = true;
