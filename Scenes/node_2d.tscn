@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://wsum04okoeth" path="res://Game Objects/fireball_rigid.tscn" id="2_hvaui"]
 [ext_resource type="Texture2D" uid="uid://dsxaks6tgannf" path="res://Sprites/Player/mage_idle.png" id="2_wjtap"]
 [ext_resource type="Texture2D" uid="uid://dtnbwj74dnlq6" path="res://Sprites/Player/walk down.png" id="3_v7gqg"]
+[ext_resource type="Texture2D" uid="uid://cy7kfu7c3t5mi" path="res://Sprites/UI/black_pause.png" id="4_03fgm"]
 [ext_resource type="Texture2D" uid="uid://d0r0d7cfdrp3" path="res://Sprites/Player/walk left.png" id="4_chwn1"]
 [ext_resource type="Texture2D" uid="uid://b4qgce7538j7f" path="res://Sprites/Player/Spells/spr_spell_tornado_strip4.png" id="5_03fgm"]
 [ext_resource type="Texture2D" uid="uid://d2rp073ucc8t3" path="res://Sprites/Player/walk right.png" id="5_hvaui"]
@@ -19,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://dh4oekho3hh2h" path="res://Sprites/Walls/WallRight.png" id="16_fg7i4"]
 [ext_resource type="Texture2D" uid="uid://bo3mwy2y7qude" path="res://Sprites/Walls/WallTop.png" id="17_gwne5"]
 [ext_resource type="PackedScene" uid="uid://4wbl40b7d7kl" path="res://Game Objects/health.tscn" id="19_1nvmp"]
+[ext_resource type="Script" uid="uid://cj4ch26pueafe" path="res://Scripts/HUD.cs" id="19_el1jj"]
 [ext_resource type="FontFile" uid="uid://l65napy5je83" path="res://Sprites/Fonts/Creepster-Regular.ttf" id="19_op2xg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_xmipb"]
@@ -283,8 +285,68 @@ size = Vector2(1145, 124)
 size = Vector2(232, 584.75)
 
 [node name="Node2D" type="Node2D" unique_id=1696916573]
+process_mode = 3
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1901719256 node_paths=PackedStringArray("player", "pause")]
+process_mode = 3
+script = ExtResource("19_el1jj")
+player = NodePath("../World/PlayerRigid/Player")
+pause = NodePath("Pause Label/Pause")
+
+[node name="Health" parent="HUD" unique_id=808557917 instance=ExtResource("19_1nvmp")]
+top_level = true
+z_index = 6
+position = Vector2(-196, -498)
+
+[node name="High Score" type="Label" parent="HUD" unique_id=1369870288]
+z_index = 6
+z_as_relative = false
+anchors_preset = -1
+anchor_left = 0.84700006
+anchor_top = 0.84300005
+anchor_right = 0.84700006
+anchor_bottom = 0.84300005
+offset_left = -195.74408
+offset_top = -532.26404
+offset_right = -59.74408
+offset_bottom = -494.26404
+theme_override_colors/font_color = Color(0.6522269, 2.7675183e-06, 4.3317675e-07, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("19_op2xg")
+theme_override_font_sizes/font_size = 32
+text = "High Score:"
+
+[node name="Current Score" type="Label" parent="HUD" unique_id=281112582]
+z_index = 6
+z_as_relative = false
+anchors_preset = -1
+anchor_left = 0.16600001
+anchor_top = 0.80600005
+anchor_right = 0.16600001
+anchor_bottom = 0.80600005
+offset_left = -20.23201
+offset_top = -507.28802
+offset_right = 19.76799
+offset_bottom = -469.28802
+theme_override_colors/font_color = Color(0.6509804, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("19_op2xg")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="Pause Label" type="Label" parent="HUD" unique_id=1063710463]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Pause" type="Sprite2D" parent="HUD/Pause Label" unique_id=1068956168]
+position = Vector2(573, 311)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_03fgm")
 
 [node name="World" type="Node2D" parent="." unique_id=1370458445]
+process_mode = 1
 
 [node name="GhostRigid" parent="World" unique_id=826690324 instance=ExtResource("1_op2xg")]
 position = Vector2(700, 150)
@@ -293,6 +355,7 @@ position = Vector2(700, 150)
 layer = -1
 
 [node name="TextureRect" type="TextureRect" parent="World/Wallpaper" unique_id=1584142444]
+process_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -306,6 +369,7 @@ texture = ExtResource("11_p20hg")
 expand_mode = 1
 
 [node name="PlayerRigid" type="RigidBody2D" parent="World" unique_id=1062015333 groups=["Player"]]
+process_mode = 1
 position = Vector2(250, 150)
 disable_mode = 2
 collision_mask = 6
@@ -319,6 +383,7 @@ contact_monitor = true
 max_contacts_reported = 10
 
 [node name="Player" type="Sprite2D" parent="World/PlayerRigid" unique_id=1782613623 node_paths=PackedStringArray("rigid", "animatedSprite", "colShape", "trail", "shootSound", "hurtSound", "rollSound", "tornadoSound", "scoreText", "highScoreText", "healthDisplay", "world", "wallpaper") groups=["Player"]]
+process_mode = 1
 position = Vector2(-1, -1)
 script = ExtResource("1_tx0tn")
 rigid = NodePath("..")
@@ -418,48 +483,3 @@ z_index = 2
 position = Vector2(577, 335)
 scale = Vector2(2.6, 1.5)
 texture = ExtResource("17_gwne5")
-
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1901719256]
-
-[node name="Health" parent="HUD" unique_id=808557917 instance=ExtResource("19_1nvmp")]
-top_level = true
-z_index = 6
-position = Vector2(-196, -498)
-
-[node name="High Score" type="Label" parent="HUD" unique_id=1369870288]
-z_index = 6
-z_as_relative = false
-anchors_preset = -1
-anchor_left = 0.84700006
-anchor_top = 0.84300005
-anchor_right = 0.84700006
-anchor_bottom = 0.84300005
-offset_left = -195.74408
-offset_top = -532.26404
-offset_right = -59.74408
-offset_bottom = -494.26404
-theme_override_colors/font_color = Color(0.6522269, 2.7675183e-06, 4.3317675e-07, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 15
-theme_override_fonts/font = ExtResource("19_op2xg")
-theme_override_font_sizes/font_size = 32
-text = "High Score:"
-
-[node name="Current Score" type="Label" parent="HUD" unique_id=281112582]
-z_index = 6
-z_as_relative = false
-anchors_preset = -1
-anchor_left = 0.16600001
-anchor_top = 0.80600005
-anchor_right = 0.16600001
-anchor_bottom = 0.80600005
-offset_left = -20.23201
-offset_top = -507.28802
-offset_right = 19.76799
-offset_bottom = -469.28802
-theme_override_colors/font_color = Color(0.6509804, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 15
-theme_override_fonts/font = ExtResource("19_op2xg")
-theme_override_font_sizes/font_size = 32
-text = "0"

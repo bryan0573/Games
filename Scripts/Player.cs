@@ -7,32 +7,19 @@ public partial class Player : Sprite2D
 	public RigidBody2D rigid { get; set; }
 	[Export(PropertyHint.File, "*.tscn")]
 	public string ScenePath { get; set; }
-	[Export]
-	public PackedScene fireball1 { get; set; }
-	[Export]
-	public AnimatedSprite2D animatedSprite;
-	[Export]
-	public CollisionShape2D colShape { get; set; }
-	[Export]
-	public Line2D trail { get; set; }
-	[Export]
-	public AudioStreamPlayer shootSound { get; set; }
-	[Export]
-	public AudioStreamPlayer hurtSound { get; set; }
-	[Export]
-	public AudioStreamPlayer rollSound { get; set; }
-	[Export]
-	public AudioStreamPlayer tornadoSound { get; set; }
-	[Export]
-	public Label scoreText;
-	[Export]
-	public Label highScoreText { get; set; }
-	[Export]
-	public Node2D healthDisplay { get; set; }
-	[Export]
-	public Node2D world { get; set; }
-	[Export]
-	public TextureRect wallpaper { get; set; }
+	[Export] public PackedScene fireball1 { get; set; }
+	[Export] public AnimatedSprite2D animatedSprite;
+	[Export] public CollisionShape2D colShape { get; set; }
+	[Export] public Line2D trail { get; set; }
+	[Export] public AudioStreamPlayer shootSound { get; set; }
+	[Export] public AudioStreamPlayer hurtSound { get; set; }
+	[Export] public AudioStreamPlayer rollSound { get; set; }
+	[Export] public AudioStreamPlayer tornadoSound { get; set; }
+	[Export] public Label scoreText;
+	[Export] public Label highScoreText { get; set; }
+	[Export] public Node2D healthDisplay { get; set; }
+	[Export] public Node2D world { get; set; }
+	[Export] public TextureRect wallpaper { get; set; }
 	public Sprite2D health0;
 	public Sprite2D health1;
 	public Sprite2D health2;
@@ -46,7 +33,7 @@ public partial class Player : Sprite2D
 	public string direction = "d";
 	private bool isHit = false;
 	public bool isTouching = false;
-	private int health = 3;
+	public int health = 3;
 	private int speed = 25000;
 	private bool rollTrail = false;
 	private bool isTornado = false;
@@ -133,6 +120,23 @@ public partial class Player : Sprite2D
 		}
 	}
 
+	public override void _Input(InputEvent @event)
+	{
+		if (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo)
+		{
+			if (keyEvent.Keycode == Key.Space && !isHit) {
+				Shoot();
+			}
+			if(keyEvent.Keycode == Key.M && !isHit && !isTornado) {
+				Roll();
+			}
+			if(keyEvent.Keycode == Key.N && !isHit) {
+				Tornado();
+			}
+
+		}
+	}
+
 	public void Hurt(Node2D enemy) {
 		isTouching = false;
 		CameraShake();
@@ -145,8 +149,7 @@ public partial class Player : Sprite2D
 		health--;
 		Health();
 		if(health <= 0) {
-			PhysicsServer2D.SetActive(false);
-			SaveHighScore(score);
+			Pause();
 		} 
 		IsHitFalse(0.1f);
 	}
@@ -342,25 +345,10 @@ public partial class Player : Sprite2D
 		rigid.SetCollisionLayerValue(1, true);
 		rigid.SetCollisionMaskValue(2, true);
 	}
-	
-	public override void _Input(InputEvent @event)
-	{
-		if (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo)
-		{
-			if (keyEvent.Keycode == Key.Space && !isHit) {
-				Shoot();
-			}
-			if(keyEvent.Keycode == Key.M && !isHit && !isTornado) {
-				Roll();
-			}
-			if(keyEvent.Keycode == Key.N && !isHit) {
-				Tornado();
-			}
-			if(health <= 0 && keyEvent.Keycode == Key.Enter) {
-				GetTree().ReloadCurrentScene();
-				PhysicsServer2D.SetActive(true);
-			} 
-		}
+
+	private void Pause() {
+		GetTree().Paused = !GetTree().Paused;
+		SaveHighScore(score);
 	}
 	
 	public void Shoot() {

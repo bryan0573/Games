@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dmt52fv1pdjky" path="res://Scripts/Ghost.cs" id="1_44dvo"]
 [ext_resource type="Texture2D" uid="uid://csfy1pjflyq44" path="res://Sprites/Ghost/Skeleton.png" id="2_jwmv4"]
 [ext_resource type="AudioStream" uid="uid://c3y8d5qg5768n" path="res://Sounds/ghost.wav" id="3_r6kc8"]
-[ext_resource type="AudioStream" uid="uid://227gf1fcqdfi" path="res://Sounds/Hit/hit1.wav" id="4_jwmv4"]
+[ext_resource type="AudioStream" uid="uid://bgcyih2sqlddg" path="res://Sounds/Hit/hit1.wav" id="4_jwmv4"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_p20hg"]
 
@@ -127,6 +127,7 @@ animations = [{
 }]
 
 [node name="GhostRigid" type="RigidBody2D" unique_id=826690324 groups=["Enemy"]]
+process_mode = 1
 collision_layer = 2
 collision_mask = 5
 gravity_scale = 0.0

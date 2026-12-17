@@ -92,6 +92,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_cwp6b"]
 
 [node name="PlantFire" type="RigidBody2D" unique_id=1537844174]
+process_mode = 1
 collision_layer = 2
 collision_mask = 5
 gravity_scale = 0.0
