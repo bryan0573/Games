@@ -4,14 +4,10 @@ using System;
 public partial class PlantFire : AnimatedSprite2D
 {
 
-	[Export]
-	public RigidBody2D rigid { get; set; }
-	[Export]
-	public Area2D area { get; set; }
-	[Export]
-	public CollisionShape2D colShape { get; set; }
-	[Export]
-	public CollisionShape2D colShape1 { get; set; }
+	[Export] public RigidBody2D rigid { get; set; }
+	[Export] public Area2D area { get; set; }
+	[Export] public CollisionShape2D colShape { get; set; }
+	[Export] public CollisionShape2D colShape1 { get; set; }
 
 	public override void _Ready()
 	{

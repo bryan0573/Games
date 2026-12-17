@@ -11,8 +11,7 @@ public partial class Ghost : Sprite2D
 	public Player playerScript { get; set; }
 	public AnimatedSprite2D animation { get; set; }
 	public AudioStreamPlayer deathSound { get; set; }
-	[Export]
-	public AudioStreamPlayer hitSound { get; set; }
+	[Export] public AudioStreamPlayer hitSound { get; set; }
 	public Label scoreText { get; set; }
 	public Label highScoreText { get; set; }
 	public PackedScene enemyGhost;

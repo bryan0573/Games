@@ -4,18 +4,12 @@ using System.Threading.Tasks;
 
 public partial class Fireball : RigidBody2D
 {
-	[Export]
-	public RigidBody2D rigid { get; set; }
-	[Export]
-	public Area2D area { get; set; }
-	[Export]
-	public AnimatedSprite2D animation { get; set; }
-	[Export]
-	public Line2D trail { get; set; }
-	[Export]
-	public CollisionShape2D colShape { get; set; }
-	[Export]
-	public CollisionShape2D colShape1 { get; set; }
+	[Export] public RigidBody2D rigid { get; set; }
+	[Export] public Area2D area { get; set; }
+	[Export] public AnimatedSprite2D animation { get; set; }
+	[Export] public Line2D trail { get; set; }
+	[Export] public CollisionShape2D colShape { get; set; }
+	[Export] public CollisionShape2D colShape1 { get; set; }
 	public Player player;
 	private Sprite2D sprite;
 	private bool finishedSpawning = false;

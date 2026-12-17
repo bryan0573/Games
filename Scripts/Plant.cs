@@ -27,7 +27,7 @@ public partial class Plant : Ghost
 		if(!isHit) {
 			direction = rigid.GlobalPosition.DirectionTo(player.GlobalPosition);
 			if(animation.Animation != "attack") {
-				if(direction.X >= 0 && animation.Animation != "attack") {
+				if(direction.X >= 0) {
 					animation.FlipH = true;
 				}
 				else {
