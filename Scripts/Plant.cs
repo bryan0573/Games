@@ -26,11 +26,13 @@ public partial class Plant : Ghost
 	{
 		if(!isHit) {
 			direction = rigid.GlobalPosition.DirectionTo(player.GlobalPosition);
-			if(direction.X >= 0) {
-				animation.FlipH = true;
-			}
-			else {
-				animation.FlipH = false;
+			if(animation.Animation != "attack") {
+				if(direction.X >= 0 && animation.Animation != "attack") {
+					animation.FlipH = true;
+				}
+				else {
+					animation.FlipH = false;
+				}
 			}
 		}
 	}
